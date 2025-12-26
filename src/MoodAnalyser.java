@@ -1,5 +1,13 @@
 public class MoodAnalyser {
-    public String analyseMood(String message) {
+    private String message;
+    public MoodAnalyser() {
+        this.message = "";
+    }
+    public MoodAnalyser(String message) {
+        this.message = message;
+    }
+
+    public String analyseMood() {
         if (message == null || message.isEmpty()) {
             return "Happy"; //if it is null then the mood is assumed to be happy
         }
