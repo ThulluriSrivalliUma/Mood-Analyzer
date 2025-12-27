@@ -6,7 +6,11 @@ public class Main {
         System.out.print("Enter a message: ");
         String message=sc.nextLine();
         MoodAnalyser analyser=new MoodAnalyser(message);
-        String mood = analyser.analyseMood();
-        System.out.println("You are having "+mood+" mood.");
+        try{
+            String mood = analyser.analyseMood();
+            System.out.println("You are having "+mood+" mood.");
+        } catch (MoodAnalyserException e) {
+            System.out.println("Mood Error: "+e.errorType);
+        }
     }
 }
